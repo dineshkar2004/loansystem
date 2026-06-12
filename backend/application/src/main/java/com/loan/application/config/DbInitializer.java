@@ -11,6 +11,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import jakarta.persistence.EntityManager;
+
 @Component
 @RequiredArgsConstructor
 @Slf4j
@@ -19,10 +21,29 @@ public class DbInitializer implements CommandLineRunner {
     private final UserRepository userRepository;
     private final UserProfileRepository userProfileRepository;
     private final PasswordEncoder passwordEncoder;
+    private final EntityManager entityManager;
 
     @Override
     @Transactional
     public void run(String... args) {
+        log.info("Altering constraint on users table if needed...");
+        try {
+            // Drop constraint if it exists
+            entityManager.createNativeQuery("ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check").executeUpdate();
+            
+            // Add it back with ADMIN role included
+            entityManager.createNativeQuery("ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('APPLICANT', 'LOAN_OFFICER', 'COMPLIANCE', 'ADMIN'))").executeUpdate();
+            log.info("Successfully updated users_role_check constraint to include ADMIN");
+        } catch (Exception e) {
+            log.warn("Could not alter constraint users_role_check, trying just to drop it: {}", e.getMessage());
+            try {
+                entityManager.createNativeQuery("ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check").executeUpdate();
+                log.info("Successfully dropped users_role_check constraint");
+            } catch (Exception ex) {
+                log.error("Failed to drop users_role_check constraint: {}", ex.getMessage());
+            }
+        }
+
         if (!userRepository.existsByEmail("officer@bank.com")) {
             User officer = User.builder()
                     .email("officer@bank.com")
