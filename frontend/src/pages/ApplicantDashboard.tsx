@@ -131,8 +131,8 @@ export const ApplicantDashboard: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0b0f19] flex items-center justify-center text-white">
-        <RefreshCcw className="w-8 h-8 animate-spin text-brand-400" />
+      <div className="min-h-screen bg-zinc-950 flex items-center justify-center text-zinc-400">
+        <RefreshCcw className="w-6 h-6 animate-spin text-zinc-500" />
       </div>
     );
   }
@@ -140,95 +140,92 @@ export const ApplicantDashboard: React.FC = () => {
   const isEditable = app?.status === 'DRAFT' || app?.status === 'ADDITIONAL_DOCS_REQUESTED';
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-white flex flex-col">
+    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col font-sans">
       <Navbar />
       <InactivityTimer />
 
-      <main className="flex-1 max-w-4xl mx-auto w-full px-6 pb-16">
+      <main className="flex-1 max-w-4xl mx-auto w-full px-6 pb-20">
         {error && (
-          <div className="mb-6 text-xs text-red-400 bg-red-500/10 p-4 rounded-xl border border-red-500/15 flex items-start gap-2">
-            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+          <div className="mb-6 text-xs text-red-400 bg-red-950/20 p-4 rounded-lg border border-red-900/50 flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {app ? (
-          <div className="space-y-8">
-            <div className="glass-panel p-6 rounded-2xl border border-white/5 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-6">
+            <div className="bg-zinc-950 p-5 rounded-lg border border-zinc-800 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-none">
               <div>
-                <span className="text-[10px] text-gray-500 uppercase tracking-widest block mb-0.5">Reference ID</span>
-                <h2 className="text-xl font-mono font-bold text-white flex items-center gap-2">
+                <span className="text-[9px] text-zinc-500 uppercase tracking-widest block mb-0.5">Reference ID</span>
+                <h2 className="text-md font-mono font-bold text-white tracking-wide">
                   {app.referenceNumber}
                 </h2>
               </div>
               <div>
-                <span className="text-[10px] text-gray-500 uppercase tracking-widest block mb-0.5">Application Status</span>
-                <span className={`text-sm font-semibold py-1 px-3.5 rounded-full ${
-                  app.status === 'APPROVED' ? 'bg-emerald-500/15 text-emerald-400' :
-                  app.status === 'REJECTED' ? 'bg-red-500/15 text-red-400' :
-                  app.status === 'ADDITIONAL_DOCS_REQUESTED' ? 'bg-amber-500/15 text-amber-400' :
-                  'bg-brand-500/15 text-brand-300'
+                <span className="text-[9px] text-zinc-500 uppercase tracking-widest block mb-0.5">Status</span>
+                <span className={`text-[11px] font-semibold py-1 px-3 rounded border ${
+                  app.status === 'APPROVED' ? 'bg-emerald-950/20 border-emerald-900/40 text-emerald-400' :
+                  app.status === 'REJECTED' ? 'bg-red-950/20 border-red-900/40 text-red-400' :
+                  app.status === 'ADDITIONAL_DOCS_REQUESTED' ? 'bg-amber-950/20 border-amber-900/40 text-amber-400' :
+                  'bg-zinc-900 border-zinc-800 text-zinc-300'
                 }`}>
                   {app.status.replace('_', ' ')}
                 </span>
               </div>
             </div>
 
-            <div className="glass-panel p-6 rounded-2xl border border-white/5 shadow-md">
-              <h3 className="text-sm font-bold text-gray-300 mb-6">Processing Pipeline</h3>
+            <div className="bg-zinc-950 p-5 rounded-lg border border-zinc-800 shadow-none">
+              <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-4">Processing Pipeline</h3>
               <StatusTracker status={app.status} />
             </div>
 
             {isEditable ? (
-              <div className="glass-panel p-8 rounded-2xl border border-white/5 shadow-xl space-y-6">
-                <div className="flex items-center gap-2 mb-6 border-b border-white/5 pb-4">
-                  <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${currentStep === 1 ? 'bg-brand-500 text-white' : 'bg-slate-800 text-gray-400'}`}>1</div>
-                  <span className={`text-xs font-semibold ${currentStep === 1 ? 'text-white' : 'text-gray-400'}`}>Loan Type</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-gray-600" />
-                  <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${currentStep === 2 ? 'bg-brand-500 text-white' : 'bg-slate-800 text-gray-400'}`}>2</div>
-                  <span className={`text-xs font-semibold ${currentStep === 2 ? 'text-white' : 'text-gray-400'}`}>Parameters</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-gray-600" />
-                  <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${currentStep === 3 ? 'bg-brand-500 text-white' : 'bg-slate-800 text-gray-400'}`}>3</div>
-                  <span className={`text-xs font-semibold ${currentStep === 3 ? 'text-white' : 'text-gray-400'}`}>Documents</span>
+              <div className="bg-zinc-950 p-6 rounded-lg border border-zinc-800 shadow-none space-y-6">
+                <div className="flex items-center gap-2 mb-6 border-b border-zinc-900 pb-4 text-[10px] font-mono tracking-wide font-medium">
+                  <span className={currentStep === 1 ? 'text-white' : 'text-zinc-550'}>01 PURPOSE</span>
+                  <ChevronRight className="w-3 h-3 text-zinc-700" />
+                  <span className={currentStep === 2 ? 'text-white' : 'text-zinc-550'}>02 DETAILS</span>
+                  <ChevronRight className="w-3 h-3 text-zinc-700" />
+                  <span className={currentStep === 3 ? 'text-white' : 'text-zinc-550'}>03 DOCUMENTS</span>
                 </div>
 
                 {currentStep === 1 && (
                   <div className="space-y-4">
-                    <h3 className="text-lg font-bold text-white">Choose Loan Purpose</h3>
-                    <p className="text-gray-400 text-xs">Select the purpose of your credit application.</p>
-                    <div className="grid grid-cols-2 gap-4">
+                    <h3 className="text-base font-bold text-white">Choose Loan Purpose</h3>
+                    <p className="text-zinc-400 text-xs font-normal">Select the purpose of your credit application.</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                       <button
                         type="button"
                         onClick={() => setLoanType('PERSONAL')}
-                        className={`p-6 rounded-xl border text-left transition-all flex flex-col gap-2 ${
+                        className={`p-5 rounded-lg border text-left transition-all flex flex-col gap-1.5 cursor-pointer ${
                           loanType === 'PERSONAL'
-                            ? 'border-brand-500 bg-brand-500/5 text-white'
-                            : 'border-white/5 bg-slate-900/50 hover:bg-slate-900 text-gray-400'
+                            ? 'border-zinc-300 bg-zinc-900/30 text-white'
+                            : 'border-zinc-900 bg-zinc-950 hover:bg-zinc-900/20 text-zinc-400'
                         }`}
                       >
-                        <span className="font-bold text-md text-white">Personal Loan</span>
-                        <span className="text-xs text-gray-400">Fixed rate of 12.0% p.a. Flexible terms up to 60 months.</span>
+                        <span className="font-semibold text-sm text-white">Personal Loan</span>
+                        <span className="text-[11px] text-zinc-500 leading-normal">Fixed rate of 12.0% p.a. Flexible terms up to 60 months.</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setLoanType('HOME')}
-                        className={`p-6 rounded-xl border text-left transition-all flex flex-col gap-2 ${
+                        className={`p-5 rounded-lg border text-left transition-all flex flex-col gap-1.5 cursor-pointer ${
                           loanType === 'HOME'
-                            ? 'border-brand-500 bg-brand-500/5 text-white'
-                            : 'border-white/5 bg-slate-900/50 hover:bg-slate-900 text-gray-400'
+                            ? 'border-zinc-300 bg-zinc-900/30 text-white'
+                            : 'border-zinc-900 bg-zinc-950 hover:bg-zinc-900/20 text-zinc-400'
                         }`}
                       >
-                        <span className="font-bold text-md text-white">Home Loan</span>
-                        <span className="text-xs text-gray-400">Fixed rate of 8.5% p.a. Extended terms up to 120 months.</span>
+                        <span className="font-semibold text-sm text-white">Home Loan</span>
+                        <span className="text-[11px] text-zinc-500 leading-normal">Fixed rate of 8.5% p.a. Extended terms up to 120 months.</span>
                       </button>
                     </div>
 
                     <div className="flex justify-end pt-6">
                       <button
                         onClick={() => handleStepChange(2)}
-                        className="px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs flex items-center gap-1 transition-colors"
+                        className="px-4 py-2 bg-white hover:bg-zinc-200 text-zinc-950 font-semibold rounded-lg text-xs flex items-center gap-1 transition-colors cursor-pointer"
                       >
-                        Next step <ChevronRight className="w-4 h-4" />
+                        Next step <ChevronRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -236,7 +233,7 @@ export const ApplicantDashboard: React.FC = () => {
 
                 {currentStep === 2 && (
                   <div className="space-y-6">
-                    <h3 className="text-lg font-bold text-white">Select Loan Amount & Tenure</h3>
+                    <h3 className="text-base font-bold text-white">Select Loan Amount & Tenure</h3>
                     <EMICalculator
                       amount={amount}
                       tenure={tenure}
@@ -245,18 +242,18 @@ export const ApplicantDashboard: React.FC = () => {
                       onTenureChange={setTenure}
                     />
 
-                    <div className="flex justify-between pt-6">
+                    <div className="flex justify-between pt-6 border-t border-zinc-900">
                       <button
                         onClick={() => handleStepChange(1)}
-                        className="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-gray-300 rounded-xl text-xs flex items-center gap-1 transition-colors border border-white/5"
+                        className="px-4 py-2 bg-transparent text-zinc-300 hover:text-white hover:bg-zinc-900 font-semibold rounded-lg text-xs border border-zinc-800 transition-colors flex items-center gap-1 cursor-pointer"
                       >
-                        <ChevronLeft className="w-4 h-4" /> Back
+                        <ChevronLeft className="w-3.5 h-3.5" /> Back
                       </button>
                       <button
                         onClick={() => handleStepChange(3)}
-                        className="px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs flex items-center gap-1 transition-colors"
+                        className="px-4 py-2 bg-white hover:bg-zinc-200 text-zinc-950 font-semibold rounded-lg text-xs flex items-center gap-1 transition-colors cursor-pointer"
                       >
-                        Next step <ChevronRight className="w-4 h-4" />
+                        Next step <ChevronRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -264,10 +261,12 @@ export const ApplicantDashboard: React.FC = () => {
 
                 {currentStep === 3 && (
                   <div className="space-y-6">
-                    <h3 className="text-lg font-bold text-white font-semibold">Upload Required Documents</h3>
-                    <p className="text-gray-400 text-xs">Upload scanned copies in PDF or JPEG. Files must not exceed 5MB.</p>
+                    <div>
+                      <h3 className="text-base font-bold text-white">Upload Required Documents</h3>
+                      <p className="text-zinc-500 text-xs font-normal mt-1">Upload clear scanned files in PDF or JPEG. Limit 5MB.</p>
+                    </div>
 
-                    <div className="space-y-4">
+                    <div className="space-y-4 pt-2">
                       <DocumentUpload
                         applicationId={app.id}
                         documentType="ID_PROOF"
@@ -288,25 +287,25 @@ export const ApplicantDashboard: React.FC = () => {
                       />
                     </div>
 
-                    <div className="flex justify-between items-center border-t border-white/5 pt-6">
+                    <div className="flex justify-between items-center border-t border-zinc-900 pt-6">
                       <button
                         onClick={() => handleStepChange(2)}
-                        className="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-gray-300 rounded-xl text-xs flex items-center gap-1 transition-colors border border-white/5"
+                        className="px-4 py-2 bg-transparent text-zinc-300 hover:text-white hover:bg-zinc-900 font-semibold rounded-lg text-xs border border-zinc-800 transition-colors flex items-center gap-1 cursor-pointer"
                       >
-                        <ChevronLeft className="w-4 h-4" /> Back
+                        <ChevronLeft className="w-3.5 h-3.5" /> Back
                       </button>
 
                       <div className="flex gap-3">
                         <button
                           onClick={() => handleSaveDraft()}
-                          className="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-gray-300 font-semibold rounded-xl text-xs border border-white/5 transition-all"
+                          className="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 rounded-lg text-xs border border-zinc-800 transition-colors cursor-pointer font-medium"
                         >
                           Save Draft
                         </button>
                         <button
                           onClick={handleSubmit}
                           disabled={submitting || documentsUploaded === 0}
-                          className="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-800 disabled:text-gray-500 text-white font-bold rounded-xl text-xs transition-all flex items-center gap-1 shadow-lg shadow-emerald-500/20"
+                          className="px-5 py-2 bg-white hover:bg-zinc-200 disabled:bg-zinc-900 disabled:text-zinc-650 text-zinc-950 font-semibold rounded-lg text-xs transition-colors flex items-center gap-1 cursor-pointer"
                         >
                           {submitting ? 'Evaluating...' : 'Submit Application'}
                         </button>
@@ -318,50 +317,50 @@ export const ApplicantDashboard: React.FC = () => {
             ) : (
               <div className="space-y-6">
                 {app.status === 'APPROVED' && (
-                  <div className="bg-emerald-500/10 border border-emerald-500/20 p-8 rounded-2xl text-center space-y-4 shadow-xl">
-                    <div className="flex justify-center text-emerald-400">
-                      <CheckCircle2 className="w-16 h-16 animate-pulse" />
+                  <div className="bg-zinc-950 border border-zinc-800 p-8 rounded-lg text-center space-y-4 shadow-none">
+                    <div className="flex justify-center text-zinc-200">
+                      <CheckCircle2 className="w-12 h-12" />
                     </div>
-                    <h3 className="text-2xl font-bold text-white">Congratulations!</h3>
-                    <p className="text-gray-300 max-w-lg mx-auto text-sm leading-relaxed">
-                      Your loan application has been fully sanctioned by our lending system. Download your official sanction letter below to review rate terms.
+                    <h3 className="text-xl font-bold text-white">Application Sanctioned</h3>
+                    <p className="text-zinc-400 max-w-md mx-auto text-xs leading-relaxed font-normal">
+                      Your loan application has been sanctioned. Download your official sanction letter below to review rate terms and repayments.
                     </p>
                     <button
                       onClick={downloadSanctionLetter}
-                      className="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs flex items-center gap-2 mx-auto transition-all shadow-lg shadow-emerald-500/25"
+                      className="px-4 py-2 bg-white hover:bg-zinc-200 text-zinc-950 font-semibold rounded-lg text-xs flex items-center gap-2 mx-auto transition-colors cursor-pointer"
                     >
-                      <FileDown className="w-4.5 h-4.5" />
+                      <FileDown className="w-4 h-4" />
                       Download Sanction Letter (PDF)
                     </button>
                   </div>
                 )}
 
                 {app.status === 'REJECTED' && (
-                  <div className="bg-red-500/10 border border-red-500/20 p-8 rounded-2xl text-center space-y-4 shadow-xl">
+                  <div className="bg-zinc-950 border border-zinc-800 p-8 rounded-lg text-center space-y-4 shadow-none">
                     <div className="flex justify-center text-red-500">
-                      <AlertCircle className="w-16 h-16" />
+                      <AlertCircle className="w-12 h-12" />
                     </div>
-                    <h3 className="text-xl font-bold text-white">Application Review Completed</h3>
-                    <p className="text-gray-300 max-w-xl mx-auto text-sm leading-relaxed">
+                    <h3 className="text-lg font-bold text-white">Application Review Completed</h3>
+                    <p className="text-zinc-400 max-w-md mx-auto text-xs leading-relaxed font-normal">
                       Unfortunately, your loan request could not be approved at this time.
                     </p>
                     
-                    <div className="bg-slate-900/60 p-4 rounded-xl border border-white/5 text-left max-w-lg mx-auto space-y-2">
-                      <span className="text-[10px] text-gray-500 uppercase tracking-widest block">Reason Details</span>
-                      <p className="text-xs text-red-400 font-mono font-semibold">Code: {app.reasonCode}</p>
-                      <p className="text-xs text-gray-300 leading-relaxed mt-1">{app.recheckGuidance}</p>
+                    <div className="bg-zinc-900/30 p-4 rounded-lg border border-zinc-850 text-left max-w-md mx-auto space-y-1.5">
+                      <span className="text-[9px] text-zinc-500 uppercase tracking-widest block">Reason Details</span>
+                      <p className="text-[11px] text-red-400 font-mono font-semibold">Reason Code: {app.reasonCode}</p>
+                      <p className="text-xs text-zinc-400 leading-relaxed font-normal mt-1">{app.recheckGuidance}</p>
                     </div>
                   </div>
                 )}
 
                 {(app.status === 'SUBMITTED' || app.status === 'UNDER_REVIEW') && (
-                  <div className="bg-brand-500/10 border border-brand-500/20 p-8 rounded-2xl text-center space-y-4 shadow-xl">
-                    <div className="flex justify-center text-brand-400">
-                      <RefreshCcw className="w-16 h-16 animate-spin" style={{ animationDuration: '4s' }} />
+                  <div className="bg-zinc-950 border border-zinc-800 p-8 rounded-lg text-center space-y-4 shadow-none">
+                    <div className="flex justify-center text-zinc-400">
+                      <RefreshCcw className="w-12 h-12 animate-spin text-zinc-500" style={{ animationDuration: '4s' }} />
                     </div>
-                    <h3 className="text-xl font-bold text-white">Under Evaluation</h3>
-                    <p className="text-gray-300 max-w-lg mx-auto text-sm leading-relaxed">
-                      Our system is scoring your profile details and verifying your uploaded documents. Check back shortly for status updates.
+                    <h3 className="text-lg font-bold text-white">Under Evaluation</h3>
+                    <p className="text-zinc-400 max-w-md mx-auto text-xs leading-relaxed font-normal">
+                      Our systems are scoring your profile details and verifying your uploaded documents. Check back shortly for status updates.
                     </p>
                   </div>
                 )}
@@ -369,11 +368,12 @@ export const ApplicantDashboard: React.FC = () => {
             )}
           </div>
         ) : (
-          <div className="text-center p-12 bg-slate-900 rounded-2xl border border-white/5">
-            <p className="text-gray-400 text-sm">No active loan applications found.</p>
+          <div className="text-center p-12 bg-zinc-950 rounded-lg border border-zinc-800">
+            <p className="text-zinc-500 text-xs">No active loan applications found.</p>
           </div>
         )}
       </main>
     </div>
   );
 };
+

@@ -23,9 +23,7 @@ public class DbInitializer implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        if (userRepository.count() == 0) {
-            log.info("Initializing default users in database...");
-
+        if (!userRepository.existsByEmail("officer@bank.com")) {
             User officer = User.builder()
                     .email("officer@bank.com")
                     .password(passwordEncoder.encode("password123"))
@@ -33,7 +31,9 @@ public class DbInitializer implements CommandLineRunner {
                     .build();
             userRepository.save(officer);
             log.info("Default Loan Officer created: officer@bank.com / password123");
+        }
 
+        if (!userRepository.existsByEmail("compliance@bank.com")) {
             User compliance = User.builder()
                     .email("compliance@bank.com")
                     .password(passwordEncoder.encode("password123"))
@@ -41,7 +41,9 @@ public class DbInitializer implements CommandLineRunner {
                     .build();
             userRepository.save(compliance);
             log.info("Default Compliance Officer created: compliance@bank.com / password123");
+        }
 
+        if (!userRepository.existsByEmail("applicant@test.com")) {
             User applicant = User.builder()
                     .email("applicant@test.com")
                     .password(passwordEncoder.encode("password123"))
@@ -59,7 +61,9 @@ public class DbInitializer implements CommandLineRunner {
                     .build();
             userProfileRepository.save(profile);
             log.info("Default Applicant created: applicant@test.com / password123 (PAN: ABCDE1234F -> Auto-Approve)");
-            
+        }
+        
+        if (!userRepository.existsByEmail("review@test.com")) {
             User applicant2 = User.builder()
                     .email("review@test.com")
                     .password(passwordEncoder.encode("password123"))
@@ -77,7 +81,9 @@ public class DbInitializer implements CommandLineRunner {
                     .build();
             userProfileRepository.save(profile2);
             log.info("Default Applicant for review created: review@test.com / password123 (PAN: MBCDE1234F -> Manual Review)");
+        }
 
+        if (!userRepository.existsByEmail("reject@test.com")) {
             User applicant3 = User.builder()
                     .email("reject@test.com")
                     .password(passwordEncoder.encode("password123"))
@@ -95,6 +101,16 @@ public class DbInitializer implements CommandLineRunner {
                     .build();
             userProfileRepository.save(profile3);
             log.info("Default Applicant for reject created: reject@test.com / password123 (PAN: FBCDE1234F -> Auto-Reject)");
+        }
+
+        if (!userRepository.existsByEmail("admin@bank.com")) {
+            User admin = User.builder()
+                    .email("admin@bank.com")
+                    .password(passwordEncoder.encode("password123"))
+                    .role(User.Role.ADMIN)
+                    .build();
+            userRepository.save(admin);
+            log.info("Default Admin created: admin@bank.com / password123");
         }
     }
 }

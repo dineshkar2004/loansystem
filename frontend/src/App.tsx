@@ -7,6 +7,7 @@ import { SignUpPage } from './pages/SignUpPage';
 import { ApplicantDashboard } from './pages/ApplicantDashboard';
 import { OfficerDashboard } from './pages/OfficerDashboard';
 import { ComplianceDashboard } from './pages/ComplianceDashboard';
+import { AdminDashboard } from './pages/AdminDashboard';
 import { AuthGuard } from './components/AuthGuard';
 
 const queryClient = new QueryClient({
@@ -37,6 +38,10 @@ function App() {
 
           <Route element={<AuthGuard allowedRoles={['COMPLIANCE']} />}>
             <Route path="/compliance-dashboard" element={<ComplianceDashboard />} />
+          </Route>
+
+          <Route element={<AuthGuard allowedRoles={['ADMIN']} />}>
+            <Route path="/admin-dashboard" element={<AdminDashboard />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

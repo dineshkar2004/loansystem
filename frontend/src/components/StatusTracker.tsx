@@ -25,11 +25,11 @@ export const StatusTracker: React.FC<StatusTrackerProps> = ({ status }) => {
   const currentIdx = getCurrentStepIndex();
 
   return (
-    <div className="w-full py-6">
+    <div className="w-full py-4">
       <div className="flex items-center justify-between relative">
-        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1 bg-slate-800 rounded-full z-0">
+        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-zinc-900 rounded z-0">
           <div
-            className={`h-full rounded-full transition-all duration-500 bg-brand-500`}
+            className="h-full transition-all duration-500 bg-white"
             style={{ width: `${(currentIdx / 3) * 100}%` }}
           />
         </div>
@@ -46,43 +46,43 @@ export const StatusTracker: React.FC<StatusTrackerProps> = ({ status }) => {
             Icon = isFailed ? XCircle : CheckCircle2;
           }
 
-          let iconColor = 'text-gray-500 bg-slate-900 border-slate-800';
-          if (isCompleted) iconColor = 'text-white bg-brand-500 border-brand-400';
+          let iconColor = 'text-zinc-600 bg-zinc-950 border-zinc-850';
+          if (isCompleted) iconColor = 'text-zinc-950 bg-white border-white';
           else if (isActive) {
             if (normalized === 'ADDITIONAL_DOCS_REQUESTED') {
-              iconColor = 'text-amber-400 bg-amber-500/10 border-amber-500 animate-pulse';
+              iconColor = 'text-amber-400 bg-zinc-950 border-amber-900/50';
             } else {
-              iconColor = 'text-brand-300 bg-brand-500/10 border-brand-500 ring-4 ring-brand-500/10';
+              iconColor = 'text-white bg-zinc-950 border-zinc-300';
             }
           } else if (isFailed) {
-            iconColor = 'text-white bg-red-600 border-red-500';
+            iconColor = 'text-red-400 bg-zinc-950 border-red-900/50';
           }
 
           return (
             <div key={idx} className="flex flex-col items-center z-10 relative">
               <div
-                className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${iconColor}`}
+                className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 ${iconColor}`}
               >
                 {normalized === 'ADDITIONAL_DOCS_REQUESTED' && isActive ? (
-                  <AlertCircle className="w-5 h-5 text-amber-400" />
+                  <AlertCircle className="w-4 h-4 text-amber-400" />
                 ) : (
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-4 h-4" />
                 )}
               </div>
               <span
-                className={`text-xs font-semibold mt-2 transition-colors ${
+                className={`text-[10px] font-mono uppercase mt-2 tracking-wider transition-colors ${
                   isActive
                     ? normalized === 'ADDITIONAL_DOCS_REQUESTED'
-                      ? 'text-amber-400'
-                      : 'text-brand-300 font-bold'
+                      ? 'text-amber-450 font-bold'
+                      : 'text-white font-bold'
                     : isFailed
-                    ? 'text-red-500 font-bold'
+                    ? 'text-red-400 font-bold'
                     : isCompleted
-                    ? 'text-white'
-                    : 'text-gray-500'
+                    ? 'text-zinc-300'
+                    : 'text-zinc-600'
                 }`}
               >
-                {normalized === 'ADDITIONAL_DOCS_REQUESTED' && isActive ? 'Docs Requested' : step.label}
+                {normalized === 'ADDITIONAL_DOCS_REQUESTED' && isActive ? 'Docs Req' : step.label}
               </span>
             </div>
           );

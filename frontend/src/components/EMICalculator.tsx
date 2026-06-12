@@ -30,12 +30,12 @@ export const EMICalculator: React.FC<EMICalculatorProps> = ({
   const totalInterest = totalPayback - amount;
 
   return (
-    <div className="glass-card p-6 rounded-xl border border-white/5 space-y-6">
-      <h4 className="text-md font-bold text-brand-300">EMI & Payback Estimator</h4>
+    <div className="bg-zinc-950 p-6 rounded-lg border border-zinc-800 space-y-6 shadow-none">
+      <h4 className="text-xs font-semibold text-zinc-350 uppercase tracking-wider">EMI & Payback Estimator</h4>
 
       <div className="space-y-4">
         <div>
-          <div className="flex justify-between text-sm mb-1 text-gray-300">
+          <div className="flex justify-between text-xs mb-1.5 text-zinc-450">
             <span>Loan Amount</span>
             <span className="font-mono text-white font-semibold">
               INR {amount.toLocaleString()}
@@ -48,16 +48,16 @@ export const EMICalculator: React.FC<EMICalculatorProps> = ({
             step="10000"
             value={amount}
             onChange={(e) => onAmountChange(Number(e.target.value))}
-            className="w-full accent-brand-500 bg-slate-800 rounded-lg appearance-none h-2 cursor-pointer"
+            className="w-full accent-white bg-zinc-900 rounded-lg appearance-none h-1.5 cursor-pointer"
           />
-          <div className="flex justify-between text-xs text-gray-500 mt-1">
+          <div className="flex justify-between text-[10px] text-zinc-550 mt-1">
             <span>INR 50k</span>
             <span>INR 2M</span>
           </div>
         </div>
 
         <div>
-          <div className="flex justify-between text-sm mb-1 text-gray-300">
+          <div className="flex justify-between text-xs mb-1.5 text-zinc-450">
             <span>Tenure (Months)</span>
             <span className="font-mono text-white font-semibold">{tenure} Months</span>
           </div>
@@ -68,37 +68,37 @@ export const EMICalculator: React.FC<EMICalculatorProps> = ({
             step="6"
             value={tenure}
             onChange={(e) => onTenureChange(Number(e.target.value))}
-            className="w-full accent-brand-500 bg-slate-800 rounded-lg appearance-none h-2 cursor-pointer"
+            className="w-full accent-white bg-zinc-900 rounded-lg appearance-none h-1.5 cursor-pointer"
           />
-          <div className="flex justify-between text-xs text-gray-500 mt-1">
+          <div className="flex justify-between text-[10px] text-zinc-550 mt-1">
             <span>12 Months</span>
             <span>120 Months</span>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4 border-t border-white/5 pt-4 text-center">
+      <div className="grid grid-cols-3 gap-4 border-t border-zinc-900 pt-4 text-center">
         <div>
-          <span className="text-[10px] text-gray-400 block uppercase tracking-wider">Monthly EMI</span>
-          <span className="text-md font-bold text-white font-mono">
+          <span className="text-[9px] text-zinc-500 uppercase tracking-wider block">Monthly EMI</span>
+          <span className="text-sm font-bold text-white font-mono">
             INR {Math.round(emi).toLocaleString()}
           </span>
         </div>
         <div>
-          <span className="text-[10px] text-gray-400 block uppercase tracking-wider">Total Interest</span>
-          <span className="text-md font-bold text-brand-300 font-mono">
+          <span className="text-[9px] text-zinc-500 uppercase tracking-wider block">Total Interest</span>
+          <span className="text-sm font-bold text-zinc-300 font-mono">
             INR {Math.max(0, Math.round(totalInterest)).toLocaleString()}
           </span>
         </div>
         <div>
-          <span className="text-[10px] text-gray-400 block uppercase tracking-wider">Total Payback</span>
-          <span className="text-md font-bold text-white font-mono">
+          <span className="text-[9px] text-zinc-500 uppercase tracking-wider block">Total Payback</span>
+          <span className="text-sm font-bold text-white font-mono">
             INR {Math.max(0, Math.round(totalPayback)).toLocaleString()}
           </span>
         </div>
       </div>
       
-      <div className="text-[11px] text-center text-gray-500 italic">
+      <div className="text-[10px] text-center text-zinc-550 italic">
         Estimated at fixed rate of {interestRate}% p.a.
       </div>
     </div>

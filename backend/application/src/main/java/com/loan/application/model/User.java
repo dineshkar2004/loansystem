@@ -44,6 +44,7 @@ public class User {
     public enum Role {
         APPLICANT,
         LOAN_OFFICER,
-        COMPLIANCE
+        COMPLIANCE,
+        ADMIN
     }
 }

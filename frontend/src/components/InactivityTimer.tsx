@@ -88,25 +88,25 @@ export const InactivityTimer: React.FC = () => {
   if (!showWarning) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm">
-      <div className="glass-panel w-full max-w-md p-6 rounded-2xl border border-white/10 shadow-2xl text-center">
-        <div className="flex justify-center mb-4 text-amber-500">
-          <AlertCircle className="w-16 h-16 animate-bounce" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+      <div className="bg-zinc-950 w-full max-w-md p-6 rounded-lg border border-zinc-800 shadow-none text-center">
+        <div className="flex justify-center mb-4 text-zinc-300">
+          <AlertCircle className="w-12 h-12" />
         </div>
-        <h3 className="text-xl font-bold text-white mb-2">Inactivity Alert</h3>
-        <p className="text-gray-300 text-sm mb-6">
-          Your session will expire in <span className="font-mono text-amber-400 font-bold">{secondsRemaining}s</span> due to inactivity. Click below to continue your work.
+        <h3 className="text-base font-bold text-white mb-2">Inactivity Alert</h3>
+        <p className="text-zinc-400 text-xs mb-6 font-normal">
+          Your session will expire in <span className="font-mono text-white font-bold">{secondsRemaining}s</span> due to inactivity. Click below to continue.
         </p>
         <div className="flex gap-4">
           <button
             onClick={logout}
-            className="flex-1 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-gray-300 rounded-lg text-sm transition-colors border border-white/5"
+            className="flex-1 px-4 py-2 bg-zinc-900 hover:bg-zinc-850 text-zinc-300 hover:text-white rounded-lg text-xs font-semibold border border-zinc-800 transition-colors cursor-pointer"
           >
             Logout Now
           </button>
           <button
             onClick={keepSessionActive}
-            className="flex-1 px-4 py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-lg text-sm font-semibold transition-colors shadow-lg shadow-brand-500/25"
+            className="flex-1 px-4 py-2 bg-white hover:bg-zinc-200 text-zinc-950 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
           >
             Keep Working
           </button>

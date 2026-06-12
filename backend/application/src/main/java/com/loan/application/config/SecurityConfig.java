@@ -48,6 +48,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/mock/**").permitAll()
                 .requestMatchers("/api/officer/**").hasAnyRole("LOAN_OFFICER", "COMPLIANCE")
                 .requestMatchers("/api/compliance/**").hasRole("COMPLIANCE")
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

@@ -16,29 +16,29 @@ export const Navbar: React.FC = () => {
   if (!user) return null;
 
   return (
-    <nav className="glass-panel sticky top-0 z-40 border-b border-white/5 py-4 px-6 mb-8">
+    <nav className="sticky top-0 z-40 bg-zinc-950 border-b border-zinc-800 py-4 px-6 mb-8">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 text-white hover:opacity-95 transition-opacity">
-          <Landmark className="w-8 h-8 text-brand-400" />
-          <span className="font-bold text-xl tracking-tight bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
+        <Link to="/" className="flex items-center gap-2 text-white hover:opacity-90 transition-opacity">
+          <Landmark className="w-6 h-6 text-zinc-100" />
+          <span className="font-bold text-lg tracking-wider text-white">
             GLOBAL LEND
           </span>
         </Link>
 
         <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2 bg-white/5 py-1.5 px-3 rounded-full border border-white/5">
-            <UserIcon className="w-4 h-4 text-brand-300" />
-            <span className="text-sm text-gray-300 font-medium">{user.email}</span>
-            <span className="text-xs bg-brand-500/20 text-brand-300 py-0.5 px-2 rounded-full font-bold uppercase tracking-wider scale-90">
+          <div className="flex items-center gap-2 bg-zinc-900 py-1 px-3 rounded-lg border border-zinc-800">
+            <UserIcon className="w-3.5 h-3.5 text-zinc-400" />
+            <span className="text-xs text-zinc-300 font-medium">{user.email}</span>
+            <span className="text-[10px] bg-zinc-800 text-zinc-400 py-0.5 px-1.5 rounded font-mono uppercase tracking-wider">
               {user.role.replace('_', ' ')}
             </span>
           </div>
 
           <button
             onClick={handleLogout}
-            className="flex items-center gap-1.5 text-sm font-semibold text-gray-400 hover:text-white transition-colors bg-slate-800/40 hover:bg-slate-800 py-2 px-4 rounded-xl border border-white/5"
+            className="flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 py-1.5 px-3.5 rounded-lg border border-zinc-800 transition-colors"
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="w-3.5 h-3.5" />
             Logout
           </button>
         </div>
