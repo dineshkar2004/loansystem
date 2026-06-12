@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: loan-origination-system
+  datasource:
+    url: jdbc:postgresql://localhost:5432/loan_origination_db
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+# Custom application configuration
+app:
+  jwt:
+    secret: 7e9f3b2072e9a263c938f299bb8e5dcd6ef3c1d9b3a4fbc87de7e19f18a221f0
+    expiration-ms: 900000 # 15 minutes (15 * 60 * 1000)
+  pii:
+    aes-key: AESKeyForPIIEncryptionSecret2026 # 32 bytes for AES-256
+  storage:
+    local-dir: ./uploads
+  mock:
+    credit-bureau:
+      url: http://localhost:8080/api/mock/credit-bureau

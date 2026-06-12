@@ -1,0 +1,100 @@
+package com.loan.application.config;
+
+import com.loan.application.model.User;
+import com.loan.application.model.UserProfile;
+import com.loan.application.repository.UserProfileRepository;
+import com.loan.application.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+@Component
+@RequiredArgsConstructor
+@Slf4j
+public class DbInitializer implements CommandLineRunner {
+
+    private final UserRepository userRepository;
+    private final UserProfileRepository userProfileRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    @Override
+    @Transactional
+    public void run(String... args) {
+        if (userRepository.count() == 0) {
+            log.info("Initializing default users in database...");
+
+            User officer = User.builder()
+                    .email("officer@bank.com")
+                    .password(passwordEncoder.encode("password123"))
+                    .role(User.Role.LOAN_OFFICER)
+                    .build();
+            userRepository.save(officer);
+            log.info("Default Loan Officer created: officer@bank.com / password123");
+
+            User compliance = User.builder()
+                    .email("compliance@bank.com")
+                    .password(passwordEncoder.encode("password123"))
+                    .role(User.Role.COMPLIANCE)
+                    .build();
+            userRepository.save(compliance);
+            log.info("Default Compliance Officer created: compliance@bank.com / password123");
+
+            User applicant = User.builder()
+                    .email("applicant@test.com")
+                    .password(passwordEncoder.encode("password123"))
+                    .role(User.Role.APPLICANT)
+                    .build();
+            User savedApplicant = userRepository.save(applicant);
+
+            UserProfile profile = UserProfile.builder()
+                    .user(savedApplicant)
+                    .fullName("John Doe")
+                    .phone("+919876543210")
+                    .panNumber("ABCDE1234F")
+                    .dateOfBirth("1990-01-01")
+                    .monthlyIncome("150000")
+                    .build();
+            userProfileRepository.save(profile);
+            log.info("Default Applicant created: applicant@test.com / password123 (PAN: ABCDE1234F -> Auto-Approve)");
+            
+            User applicant2 = User.builder()
+                    .email("review@test.com")
+                    .password(passwordEncoder.encode("password123"))
+                    .role(User.Role.APPLICANT)
+                    .build();
+            User savedApplicant2 = userRepository.save(applicant2);
+
+            UserProfile profile2 = UserProfile.builder()
+                    .user(savedApplicant2)
+                    .fullName("Alice Smith")
+                    .phone("+919876543211")
+                    .panNumber("MBCDE1234F")
+                    .dateOfBirth("1992-05-15")
+                    .monthlyIncome("95000")
+                    .build();
+            userProfileRepository.save(profile2);
+            log.info("Default Applicant for review created: review@test.com / password123 (PAN: MBCDE1234F -> Manual Review)");
+
+            User applicant3 = User.builder()
+                    .email("reject@test.com")
+                    .password(passwordEncoder.encode("password123"))
+                    .role(User.Role.APPLICANT)
+                    .build();
+            User savedApplicant3 = userRepository.save(applicant3);
+
+            UserProfile profile3 = UserProfile.builder()
+                    .user(savedApplicant3)
+                    .fullName("Bob Johnson")
+                    .phone("+919876543212")
+                    .panNumber("FBCDE1234F")
+                    .dateOfBirth("1988-11-20")
+                    .monthlyIncome("30000")
+                    .build();
+            userProfileRepository.save(profile3);
+            log.info("Default Applicant for reject created: reject@test.com / password123 (PAN: FBCDE1234F -> Auto-Reject)");
+        }
+    }
+}
